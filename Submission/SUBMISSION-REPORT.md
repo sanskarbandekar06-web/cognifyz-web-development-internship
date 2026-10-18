@@ -7,9 +7,13 @@
 - **Organization**: Cognifyz Technologies
 - **Internship Duration**: `[Internship Duration]` (e.g. 1 Month / 4 Weeks / 8 Weeks)
 - **Candidate Name**: `Sanskar Ravindra Bandekar`
+- **Candidate Reference ID**: `CTI/A1/C425106`
 - **Candidate Email**: `sanskarbandekar06@gmail.com`
-- **Portfolio / GitHub**: https://github.com/sanskarbandekar06-web/cognifyz-web-development-internship
-- **Submission Date**: October 2026
+- **Portfolio / GitHub**: `https://github.com/sanskarbandekar06-web/cognifyz-web-development-internship.git`
+- **Internship Role**: `Web Development Intern`
+- **Company**: `Cognifyz IT Solutions Pvt. Ltd.`
+- **Offer Letter Date**: `28 September 2026`
+- **Submission Date**: `October 2026`
 - **Completed Curriculum**: All 3 Levels (6 of 6 Tasks Implemented & Verified)
 
 ---
