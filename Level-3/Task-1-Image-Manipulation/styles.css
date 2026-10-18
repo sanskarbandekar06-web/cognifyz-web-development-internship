@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Cognifyz Technologies Web Development Internship
+   Level 3 — Task 1: Image Manipulation (Gallery & Slideshow Lab)
+   Custom Styles, Mobile Drawer & Interactive Transitions
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Base & Reset Styles
+   -------------------------------------------------------------------------- */
+@layer base {
+  html, body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #0053db;
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Header & Sticky Navigation
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 4rem; /* 64px */
+  z-index: 50;
+  background-color: rgba(248, 249, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(196, 197, 215, 0.4);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* --------------------------------------------------------------------------
+   3. Accessible Mobile Navigation Drawer & Backdrop
+   -------------------------------------------------------------------------- */
+.mobile-nav-backdrop {
+  position: fixed;
+  top: 4rem;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(33, 49, 69, 0.4);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 45;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-nav-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-nav-drawer {
+  position: fixed;
+  top: 4rem;
+  left: 0;
+  right: 0;
+  background-color: rgba(248, 249, 255, 0.98);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 2px solid #2563eb;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+  z-index: 46;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transform: translateY(-8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1), opacity 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-nav-drawer.active {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #0b1c30;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link:active {
+  background-color: #e5eeff;
+  color: #0053db;
+}
+
+/* --------------------------------------------------------------------------
+   4. Interactive Gallery Visual States
+   -------------------------------------------------------------------------- */
+.gallery-thumb {
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 200ms ease, box-shadow 200ms ease, opacity 200ms ease, transform 200ms ease;
+}
+
+.gallery-thumb:hover {
+  transform: translateY(-1px);
+}
+
+.gallery-thumb.is-active {
+  border-color: #0053db !important;
+  box-shadow: 0 0 0 2px rgba(0, 83, 219, 0.25);
+  opacity: 1 !important;
+}
+
+#featured-image {
+  transition: opacity 200ms ease-in-out;
+}
+
+/* --------------------------------------------------------------------------
+   5. Slideshow Visual States & Transitions
+   -------------------------------------------------------------------------- */
+#slideshow-image {
+  transition: opacity 300ms ease-in-out;
+}
+
+.slide-dot {
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  transition: width 250ms cubic-bezier(0.4, 0, 0.2, 1), background-color 250ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   6. Reduced Motion Preferences
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

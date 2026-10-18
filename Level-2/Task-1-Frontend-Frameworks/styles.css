@@ -1,0 +1,1034 @@
+/* ==========================================================================
+   COGNIFYZ TECHNOLOGIES INTERNSHIP — LEVEL 2, TASK 1: FRONTEND FRAMEWORKS
+   Stylesheet: styles.css
+   Framework Integration: Bulma CSS (Cards) & Bootstrap 5 (Responsive Grid)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens & CSS Variables
+   -------------------------------------------------------------------------- */
+:root {
+  /* Color Palette matching Stitch academic lab design */
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-subtle-blue: #eff6ff;
+  --bg-subtle-box: #f0f5ff;
+  --bg-tag-muted: #f1f5f9;
+
+  --border-subtle: #e2e8f0;
+  --border-blue-tint: #dbeafe;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-subtle: #94a3b8;
+  --text-blue-tag: #1e40af;
+
+  /* Primary Brand Blue */
+  --primary-blue: #0b57d0;
+  --primary-blue-hover: #0944a6;
+  --primary-blue-focus: rgba(11, 87, 208, 0.15);
+
+  /* Status Colors */
+  --color-success: #15803d;
+  --bg-success: #dcfce7;
+  --border-success: #bbf7d0;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  /* Layout */
+  --container-max-width: 980px;
+  --header-height: 58px;
+  --mobile-nav-height: 56px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-popup: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease-in-out;
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Framework Normalization
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-sans) !important;
+  background-color: var(--bg-page) !important;
+  color: var(--text-primary) !important;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none !important;
+}
+
+/* Accessible Keyboard Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--primary-blue) !important;
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Header & Navigation (Web Foundations)
+   -------------------------------------------------------------------------- */
+.site-header {
+  height: var(--header-height);
+  background-color: rgba(248, 250, 252, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+}
+
+.header-container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.brand-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--primary-blue);
+}
+
+.brand-name {
+  font-weight: 700;
+}
+
+.lab-badge {
+  background-color: var(--bg-subtle-blue);
+  color: var(--text-blue-tag);
+  border: 1px solid var(--border-blue-tint);
+  border-radius: var(--radius-sm);
+  padding: 0.18rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* Desktop Navigation */
+.desktop-nav {
+  display: flex;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.nav-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.nav-link.active {
+  background-color: var(--bg-subtle-blue);
+  color: var(--primary-blue);
+  font-weight: 600;
+}
+
+/* Header Right */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.35rem;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-fast);
+}
+
+.icon-btn:hover {
+  color: var(--text-primary);
+}
+
+.header-svg {
+  width: 18px;
+  height: 18px;
+}
+
+.header-profile {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background-color: var(--primary-blue);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.profile-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Main Wrapper & Shared Section Layout
+   -------------------------------------------------------------------------- */
+.main-wrapper {
+  flex: 1;
+  padding-bottom: 3.5rem;
+}
+
+.section {
+  padding: 2.25rem 0;
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.section-container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Section Header Typography */
+.exercise-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--bg-subtle-blue);
+  border: 1px solid var(--border-blue-tint);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-blue-tag);
+  margin-bottom: 0.85rem;
+}
+
+.badge-icon-svg {
+  width: 14px;
+  height: 14px;
+  color: var(--primary-blue);
+}
+
+.section-heading {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.section-lead {
+  font-size: 0.925rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.tag-code {
+  background-color: var(--bg-tag-muted);
+  color: var(--primary-blue);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.1rem 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+}
+
+/* --------------------------------------------------------------------------
+   5. Overview Section
+   -------------------------------------------------------------------------- */
+.overview-section {
+  padding-top: 1.75rem;
+  padding-bottom: 1.5rem;
+}
+
+.lab-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.725rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+}
+
+.kicker-svg {
+  width: 14px;
+  height: 14px;
+  color: var(--primary-blue);
+}
+
+.page-headline {
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.headline-paragraph {
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+}
+
+.framework-pills {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.framework-pill {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.775rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+}
+
+.pill-bullet {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.pill-bullet.blue {
+  color: var(--primary-blue);
+}
+
+.pill-title {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pill-desc {
+  color: var(--text-muted);
+}
+
+/* Insight Callout Card */
+.insight-callout-card {
+  background-color: var(--bg-subtle-box);
+  border: 1px solid var(--border-blue-tint);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.insight-icon-box {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background-color: var(--primary-blue);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.insight-svg {
+  width: 16px;
+  height: 16px;
+}
+
+.insight-heading {
+  font-size: 0.925rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.insight-body {
+  font-size: 0.835rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. Bulma Card Component Implementation
+   -------------------------------------------------------------------------- */
+.bulma-section {
+  padding-top: 1.75rem;
+  padding-bottom: 2rem;
+}
+
+.bulma-custom-card {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.bulma-custom-card .card-content {
+  padding: 1.5rem !important;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-header-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.card-icon-square {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle-blue);
+  color: var(--primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-action-svg {
+  width: 18px;
+  height: 18px;
+}
+
+.framework-tag-pill {
+  background-color: var(--bg-subtle-blue);
+  color: var(--text-blue-tag);
+  border: 1px solid var(--border-blue-tint);
+  border-radius: var(--radius-sm);
+  padding: 0.2rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.card-subject-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.65rem;
+  letter-spacing: -0.015em;
+}
+
+.card-description-text {
+  font-size: 0.875rem !important;
+  line-height: 1.6 !important;
+  color: var(--text-secondary) !important;
+  flex: 1;
+  margin-bottom: 1.25rem !important;
+}
+
+.card-description-text code {
+  background-color: var(--bg-tag-muted) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.1rem 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.825em;
+}
+
+.card-bottom-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.75rem;
+  margin-top: auto;
+}
+
+.bottom-bar-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.bottom-bar-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--primary-blue);
+}
+
+/* --------------------------------------------------------------------------
+   7. Bootstrap Responsive Grid Implementation
+   -------------------------------------------------------------------------- */
+.bootstrap-section {
+  padding-top: 1.75rem;
+  padding-bottom: 2rem;
+}
+
+.breakpoint-bar {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.breakpoint-left {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.775rem;
+}
+
+.breakpoint-title {
+  color: var(--text-muted);
+}
+
+.breakpoint-status {
+  color: var(--primary-blue);
+  font-weight: 700;
+}
+
+.breakpoint-pills {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.bp-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-tag-muted);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  transition: all var(--transition-fast);
+}
+
+.bp-pill.active {
+  background-color: var(--primary-blue);
+  border-color: var(--primary-blue);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Bootstrap Grid Box Cards */
+.bs-grid-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
+}
+
+.bs-box-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.bs-col-indicator {
+  font-family: var(--font-mono);
+  font-size: 0.725rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  letter-spacing: 0.04em;
+}
+
+.bs-top-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+.bs-box-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.01em;
+}
+
+.bs-box-desc {
+  font-size: 0.825rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   8. Framework Comparison & Assessment Section
+   -------------------------------------------------------------------------- */
+.comparison-section {
+  padding-top: 1.75rem;
+  padding-bottom: 2rem;
+}
+
+.comparison-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.header-icon-svg {
+  width: 18px;
+  height: 18px;
+  color: var(--primary-blue);
+}
+
+.comparison-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.comparison-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.comparison-item-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.comp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.45rem;
+}
+
+.comp-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.comp-badge {
+  background-color: var(--bg-subtle-blue);
+  color: var(--text-blue-tag);
+  border: 1px solid var(--border-blue-tint);
+  border-radius: var(--radius-sm);
+  padding: 0.15rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.comp-desc {
+  font-size: 0.835rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.summary-check-card {
+  background-color: var(--bg-subtle-blue);
+  border: 1px solid var(--border-blue-tint);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.summary-check-svg {
+  width: 18px;
+  height: 18px;
+  color: var(--primary-blue);
+  flex-shrink: 0;
+}
+
+.summary-text {
+  font-size: 0.825rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Assessment Validation Action Banner */
+.assessment-action-card {
+  background-color: var(--primary-blue);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(11, 87, 208, 0.25);
+  gap: 1rem;
+}
+
+.assessment-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.assessment-svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.assessment-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.assessment-title {
+  font-size: 0.925rem;
+  font-weight: 700;
+}
+
+.assessment-sub {
+  font-size: 0.775rem;
+  opacity: 0.85;
+}
+
+.btn-validate {
+  background-color: #ffffff !important;
+  color: var(--primary-blue) !important;
+  border: none !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0.45rem 1.1rem !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.825rem !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.btn-validate:hover {
+  background-color: #f1f5f9 !important;
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   9. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--bg-page);
+  border-top: 1px solid var(--border-subtle);
+  padding: 1.75rem 0 5rem 0; /* Padding for mobile bottom nav clearance */
+  text-align: center;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer-org {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.footer-task {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. Mobile Bottom Navigation
+   -------------------------------------------------------------------------- */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--mobile-nav-height);
+  background-color: #ffffff;
+  border-top: 1px solid var(--border-subtle);
+  z-index: 100;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.mobile-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  gap: 0.15rem;
+  flex: 1;
+  height: 100%;
+  transition: color var(--transition-fast);
+}
+
+.mobile-tab.active {
+  color: var(--primary-blue);
+  font-weight: 700;
+}
+
+.tab-svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   11. Verification Modal Dialog
+   -------------------------------------------------------------------------- */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-dialog-box {
+  background-color: #ffffff;
+  border-radius: var(--radius-lg);
+  max-width: 500px;
+  width: 100%;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-popup);
+  border: 1px solid var(--border-subtle);
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.75rem;
+}
+
+.modal-heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.modal-icon-ok {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--bg-success);
+  color: var(--color-success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.modal-check-item strong {
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.modal-check-item p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-modal-done {
+  background-color: var(--primary-blue);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   12. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+
+/* Desktop Screens (> 768px) */
+@media (min-width: 769px) {
+  .site-footer {
+    padding-bottom: 2rem;
+  }
+  .mobile-bottom-nav {
+    display: none !important;
+  }
+}
+
+/* Tablet & Mobile Screens (<= 768px) */
+@media (max-width: 768px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-bottom-nav {
+    display: flex;
+  }
+
+  .page-headline {
+    font-size: 1.75rem;
+  }
+
+  .assessment-action-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .btn-validate {
+    width: 100%;
+    text-align: center;
+  }
+}

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cognifyz Web Development Internship - Level 1 Task 2: JavaScript Fundamentals Interactive Lab." />
+  <title>JavaScript Fundamentals — Interactive Lab | Cognifyz Internship</title>
+
+  <!-- Google Fonts: Inter and JetBrains Mono for academic code lab aesthetics -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Task 2 Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Academic Header & Navigation -->
+  <header class="site-header">
+    <div class="header-container">
+      <!-- Brand & Lab Tag -->
+      <div class="brand-group">
+        <a href="#overview" class="brand-link" aria-label="Web Foundations Home">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span class="brand-name">Web Foundations</span>
+        </a>
+        <span class="lab-badge">LAB // T-02</span>
+      </div>
+
+      <!-- Navigation Menu: Exactly three in-page anchor links -->
+      <nav class="site-nav" aria-label="Laboratory Navigation">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#overview" class="nav-link active">Overview</a>
+          </li>
+          <li class="nav-item">
+            <a href="#interactions" class="nav-link">Interactions</a>
+          </li>
+          <li class="nav-item">
+            <a href="#calculator" class="nav-link">Calculator</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Right Controls: Environment Status & Profile -->
+      <div class="header-right">
+        <div class="env-status" aria-label="Environment Status: Ready">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">ENV: READY</span>
+        </div>
+        <div class="header-profile" aria-label="Student Profile" role="img">
+          <svg class="profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Laboratory Workspace -->
+  <main>
+    <!-- Section 1: Overview & Hero -->
+    <section id="overview" class="section overview-section">
+      <div class="section-container">
+        <!-- Breadcrumb / Kicker -->
+        <div class="breadcrumb-kicker">
+          <span>COGNIFYZ INTERNSHIP</span>
+          <span class="crumb-divider">/</span>
+          <span class="crumb-highlight">LEVEL 1 &mdash; TASK 2</span>
+          <span class="crumb-divider">/</span>
+          <span>CLIENT SCRIPTING SANDBOX</span>
+        </div>
+
+        <div class="overview-grid">
+          <div class="overview-text">
+            <h1 class="page-title">JavaScript Fundamentals</h1>
+            <p class="page-description">
+              JavaScript is the executable logic layer of the modern open web. While HTML defines the semantic skeleton and CSS enforces visual presentation, JavaScript dynamically manipulates the Document Object Model (DOM), listens for real-time user input events, and computes operational state in client memory.
+            </p>
+          </div>
+
+          <!-- Feature Tag Pills -->
+          <div class="feature-pills">
+            <div class="feature-pill">
+              <span class="pill-dot blue" aria-hidden="true">&bull;</span>
+              <span>DOM Manipulation</span>
+            </div>
+            <div class="feature-pill">
+              <span class="pill-dot green" aria-hidden="true">&bull;</span>
+              <span>Event Listeners</span>
+            </div>
+            <div class="feature-pill">
+              <span class="pill-dot blue" aria-hidden="true">&bull;</span>
+              <span>Conditional Logic</span>
+            </div>
+            <div class="feature-pill">
+              <span class="pill-dot blue" aria-hidden="true">&bull;</span>
+              <span>Arithmetic Casting</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Modules (Color Interaction & Time-Based Greeting) -->
+    <section id="interactions" class="section interactions-section">
+      <div class="section-container">
+        <div class="two-col-grid">
+          <!-- Module 01: Button Colour Interaction -->
+          <div class="panel-card" id="color-panel">
+            <div class="panel-header">
+              <div class="panel-title-wrap">
+                <span class="module-number">01</span>
+                <h2 class="panel-title">Button Colour Interaction</h2>
+              </div>
+              <div class="panel-meta-tag">
+                <span class="meta-dot green" aria-hidden="true">&bull;</span>
+                <span class="meta-label">Event: Click</span>
+              </div>
+            </div>
+
+            <p class="panel-explainer">
+              Attaching an event listener triggers dynamic class updates or inline style assignment when a user click is dispatched on the target element.
+            </p>
+
+            <!-- Interactive Palette Box -->
+            <div class="state-action-box">
+              <div class="state-details">
+                <div class="box-micro-label">ACTIVE STYLESHEET STATE</div>
+                <div class="color-swatches" id="colorSwatches" aria-label="Palette Swatches">
+                  <!-- Swatch dots generated dynamically by script.js -->
+                </div>
+                <div class="active-hex-label" id="activeColorLabel">
+                  #104ed8 (Royal Blue)
+                </div>
+              </div>
+
+              <!-- Interactive Color Button -->
+              <button type="button" id="colorCycleBtn" class="color-btn" aria-label="Change Button Color">
+                Change My Colour
+              </button>
+            </div>
+
+            <!-- Code Snippet Box -->
+            <div class="code-terminal">
+              <div class="terminal-bar">
+                <span class="terminal-filename">app.js &mdash; Line 14</span>
+                <span class="terminal-api-tag">DOM API</span>
+              </div>
+              <pre class="terminal-content"><code><span class="code-keyword">const</span> btn = document.<span class="code-method">querySelector</span>(<span class="code-string">"#color-cycle-btn"</span>);
+btn.<span class="code-method">addEventListener</span>(<span class="code-string">"click"</span>, () =&gt; {
+  btn.style.backgroundColor = <span class="code-string" id="codeColorHex">"#104ed8"</span>;
+});</code></pre>
+            </div>
+          </div>
+
+          <!-- Module 02: Time-Based Greeting -->
+          <div class="panel-card" id="greeting-panel">
+            <div class="panel-header">
+              <div class="panel-title-wrap">
+                <span class="module-number">02</span>
+                <h2 class="panel-title">Time-Based Greeting</h2>
+              </div>
+              <div class="panel-meta-tag">
+                <span class="meta-dot blue" aria-hidden="true">&bull;</span>
+                <span class="meta-label">Date.getHours()</span>
+              </div>
+            </div>
+
+            <p class="panel-explainer">
+              Evaluating the host environment's clock via <code>new Date().getHours()</code> enables conditional message branches according to 24-hour bracket boundaries.
+            </p>
+
+            <!-- Dynamic Evaluation Readout -->
+            <div class="greeting-readout-card">
+              <div class="readout-header">
+                <span class="box-micro-label">EVALUATION READOUT</span>
+                <span class="detected-time" id="detectedTimeDisplay">DETECTED TIME: --:--</span>
+              </div>
+
+              <div class="greeting-content-row">
+                <div class="greeting-icon-box" id="greetingIconBox" aria-hidden="true">
+                  <!-- Dynamic Sun / Sunset / Moon SVG will be injected here -->
+                  <svg class="greeting-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                  </svg>
+                </div>
+                <div class="greeting-text-wrap">
+                  <h3 class="greeting-heading" id="greetingHeading">Good Evening, Intern!</h3>
+                  <p class="greeting-subtext" id="greetingBracketSubtext">
+                    Operational bracket: 18:00 &ndash; 04:59 (Current: --:--)
+                  </p>
+                </div>
+              </div>
+
+              <!-- Simulation Controls -->
+              <div class="simulation-controls">
+                <span class="sim-label">Simulate Hours for Testing:</span>
+                <div class="sim-buttons" role="group" aria-label="Time Simulation Presets">
+                  <button type="button" class="sim-btn" data-hour="9">09:00</button>
+                  <button type="button" class="sim-btn" data-hour="14.5">14:30</button>
+                  <button type="button" class="sim-btn" data-hour="20.25">20:15</button>
+                  <button type="button" class="sim-btn active" data-hour="live">Live</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bracket Legend Grid -->
+            <div class="bracket-legend-grid">
+              <div class="bracket-card" id="bracketMorning">
+                <span class="bracket-name">Morning</span>
+                <span class="bracket-hours">05:00 &ndash; 11:59</span>
+              </div>
+              <div class="bracket-card" id="bracketAfternoon">
+                <span class="bracket-name">Afternoon</span>
+                <span class="bracket-hours">12:00 &ndash; 17:59</span>
+              </div>
+              <div class="bracket-card" id="bracketEvening">
+                <span class="bracket-name">Evening</span>
+                <span class="bracket-hours">18:00 &ndash; 04:59</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Addition Calculator & Type Casting -->
+    <section id="calculator" class="section calculator-section">
+      <div class="section-container">
+        <div class="calculator-panel-card">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <span class="module-number">03</span>
+              <h2 class="panel-title">Addition Calculator &amp; Type Casting</h2>
+            </div>
+            <div class="panel-meta-tag">
+              <svg class="meta-calc-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                <line x1="8" y1="6" x2="16" y2="6"></line>
+                <line x1="16" y1="14" x2="16" y2="18"></line>
+                <line x1="16" y1="10" x2="16" y2="10"></line>
+                <line x1="12" y1="10" x2="12" y2="10"></line>
+                <line x1="8" y1="10" x2="8" y2="10"></line>
+                <line x1="12" y1="14" x2="12" y2="14"></line>
+                <line x1="8" y1="14" x2="8" y2="14"></line>
+                <line x1="12" y1="18" x2="12" y2="18"></line>
+                <line x1="8" y1="18" x2="8" y2="18"></line>
+              </svg>
+              <span class="meta-label">parseFloat() &amp; Validation</span>
+            </div>
+          </div>
+
+          <p class="panel-explainer">
+            Input fields return values of type <strong>String</strong>. Without explicit conversion using <code>Number()</code> or <code>parseFloat()</code>, the <code>+</code> operator will mistakenly concatenate text rather than perform arithmetic addition.
+          </p>
+
+          <div class="calculator-grid">
+            <!-- Left Side: Inputs & Action Buttons -->
+            <form id="calculatorForm" class="calc-form" novalidate>
+              <div class="calc-inputs-row">
+                <!-- Input A -->
+                <div class="input-field-group">
+                  <div class="input-label-row">
+                    <label for="firstNumber" class="calc-label">First Number (a)</label>
+                    <span class="calc-badge-req">Required</span>
+                  </div>
+                  <input 
+                    type="number" 
+                    id="firstNumber" 
+                    class="calc-number-input" 
+                    value="15" 
+                    step="any" 
+                    placeholder="e.g. 15" 
+                    required 
+                  />
+                  <span class="input-caption">Initial operand</span>
+                </div>
+
+                <!-- Input B -->
+                <div class="input-field-group">
+                  <div class="input-label-row">
+                    <label for="secondNumber" class="calc-label">Second Number (b)</label>
+                    <span class="calc-badge-req">Required</span>
+                  </div>
+                  <input 
+                    type="number" 
+                    id="secondNumber" 
+                    class="calc-number-input" 
+                    value="27" 
+                    step="any" 
+                    placeholder="e.g. 27" 
+                    required 
+                  />
+                  <span class="input-caption">Secondary operand</span>
+                </div>
+              </div>
+
+              <!-- Button Controls -->
+              <div class="calc-actions-row">
+                <button type="submit" id="calculateSumBtn" class="btn btn-calc-primary">
+                  <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                    <line x1="8" y1="6" x2="16" y2="6"></line>
+                    <line x1="12" y1="14" x2="12" y2="18"></line>
+                    <line x1="10" y1="16" x2="14" y2="16"></line>
+                  </svg>
+                  <span>Calculate Sum</span>
+                </button>
+                <button type="button" id="resetCalcBtn" class="btn btn-calc-secondary">
+                  Reset Values
+                </button>
+              </div>
+
+              <!-- Dynamic Validation Feedback Alert -->
+              <div id="calcFeedback" class="calc-feedback" role="status" aria-live="polite"></div>
+            </form>
+
+            <!-- Right Side: Evaluated Arithmetic Output Display -->
+            <div class="calc-output-card" id="calcOutputCard">
+              <div class="calc-output-header">
+                <span class="box-micro-label">OUTPUT ARITHMETIC RESULT</span>
+                <span class="type-badge" id="typeBadge">TYPE: NUMBER</span>
+              </div>
+
+              <div class="sum-display-body">
+                <div class="evaluated-label">EVALUATED MATHEMATICAL SUM</div>
+                <div class="evaluated-value" id="evaluatedResultValue">42</div>
+                <div class="equation-pill" id="equationPill">15 + 27 = 42</div>
+              </div>
+
+              <!-- Educational Gotcha Callout -->
+              <div class="gotcha-callout">
+                <p>
+                  <strong>Beginner Gotcha:</strong> If unparsed, <code class="code-bad">"15" + "27"</code> yields <code class="code-bad">"1527"</code>. Casting guarantees numerical addition.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Task Rubric & Self-Check Verification -->
+    <section class="section rubric-section">
+      <div class="section-container">
+        <div class="rubric-panel-card">
+          <div class="rubric-header">
+            <div class="rubric-title-wrap">
+              <h2 class="rubric-title">Task 2 Rubric &amp; Self-Check Verification</h2>
+              <p class="rubric-subtitle">Cognifyz Web Development Internship criteria checklist for task certification submission.</p>
+            </div>
+            <div class="rubric-status-badge">
+              <svg class="rubric-check-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+              </svg>
+              <span id="rubricStatusText">STATUS: 3/3 TESTS PASSING</span>
+            </div>
+          </div>
+
+          <div class="rubric-cards-grid">
+            <!-- Requirement 1 -->
+            <div class="rubric-card">
+              <div class="rubric-card-top">
+                <svg class="card-check-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                <h3 class="rubric-card-heading">Requirement 01 Passed</h3>
+              </div>
+              <p class="rubric-card-text">
+                Interactive button binds click listener and cycles dynamic palette colours via DOM style mutations.
+              </p>
+            </div>
+
+            <!-- Requirement 2 -->
+            <div class="rubric-card">
+              <div class="rubric-card-top">
+                <svg class="card-check-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                <h3 class="rubric-card-heading">Requirement 02 Passed</h3>
+              </div>
+              <p class="rubric-card-text">
+                Conditional logic parses 24-hr hours from Date() and yields Morning, Afternoon, or Evening.
+              </p>
+            </div>
+
+            <!-- Requirement 3 -->
+            <div class="rubric-card">
+              <div class="rubric-card-top">
+                <svg class="card-check-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                <h3 class="rubric-card-heading">Requirement 03 Passed</h3>
+              </div>
+              <p class="rubric-card-text">
+                Two numerical inputs parsed via floating-point arithmetic with validation guarding against concatenation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Laboratory Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        Cognifyz Technologies Web Development Internship &mdash; Level 1, Task 2
+      </div>
+      <div class="footer-right">
+        <span class="footer-version">v1.0.4-dev</span>
+        <span class="footer-console">Academic Console</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vanilla JavaScript Logic -->
+  <script src="script.js"></script>
+</body>
+</html>

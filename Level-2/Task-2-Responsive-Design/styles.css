@@ -1,0 +1,1544 @@
+/* ==========================================================================
+   COGNIFYZ TECHNOLOGIES INTERNSHIP — LEVEL 2, TASK 2: RESPONSIVE DESIGN
+   Pure Semantic HTML5 and Custom CSS3 (No Frameworks, No JavaScript)
+   Stylesheet: styles.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens & CSS Custom Properties
+   -------------------------------------------------------------------------- */
+:root {
+  /* Color Palette matching approved Stitch visual design */
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-subtle-blue: #eff6ff;
+  --bg-subtle-box: #f0f5ff;
+  --bg-tag-muted: #f1f5f9;
+
+  --border-subtle: #e2e8f0;
+  --border-blue-tint: #dbeafe;
+  --border-input: #cbd5e1;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-subtle: #94a3b8;
+  --text-blue-tag: #1e40af;
+
+  /* Primary Brand Blue */
+  --primary-blue: #0b57d0;
+  --primary-blue-hover: #0944a6;
+  --primary-blue-focus: rgba(11, 87, 208, 0.18);
+
+  /* Status Colors */
+  --color-success: #15803d;
+  --bg-success: #dcfce7;
+  --border-success: #bbf7d0;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  /* Layout Constants */
+  --container-max-width: 1040px;
+  --header-height: 62px;
+
+  /* Border Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-dropdown: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+
+  /* Transitions */
+  --transition-fast: 0.18s ease-in-out;
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Document Setup
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  color-scheme: light;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Visible Keyboard Focus States */
+:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Header & CSS-Only Accessible Navigation
+   -------------------------------------------------------------------------- */
+.site-header {
+  height: var(--header-height);
+  background-color: rgba(248, 250, 252, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+}
+
+.header-container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+/* Brand Group */
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.brand-badge-icon {
+  background-color: var(--primary-blue);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-weight: 700;
+}
+
+.task-badge {
+  background-color: var(--bg-subtle-blue);
+  color: var(--text-blue-tag);
+  border: 1px solid var(--border-blue-tint);
+  border-radius: var(--radius-sm);
+  padding: 0.18rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+/* CSS-Only Navigation Menu */
+.site-nav {
+  display: flex;
+  align-items: center;
+}
+
+/* Visually Hidden Checkbox for Accessible Toggle Hack */
+.nav-toggle-checkbox {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+}
+
+/* Hamburger Label Icon Control */
+.nav-hamburger-label {
+  display: none; /* Hidden by default on desktop (> 900px) */
+  flex-direction: column;
+  justify-content: space-between;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 12px 10px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.hamburger-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-primary);
+  border-radius: 2px;
+  transition: all var(--transition-fast);
+  transform-origin: center;
+}
+
+/* Tap-away overlay for mobile */
+.nav-backdrop-overlay {
+  display: none;
+}
+
+/* Navigation Menu List */
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.nav-link-wrapper {
+  display: contents; /* Seamless on desktop */
+}
+
+.nav-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+  padding: 0.35rem 0.2rem;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+}
+
+.nav-link.active {
+  color: var(--primary-blue);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   4. Section Shared Containers & Micro Tokens
+   -------------------------------------------------------------------------- */
+.main-content {
+  flex: 1;
+}
+
+.section {
+  padding: 3rem 0;
+  scroll-margin-top: calc(var(--header-height) + 1.25rem);
+}
+
+.section-container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.725rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.section-subtitle {
+  font-size: 0.925rem;
+  color: var(--text-muted);
+  max-width: 780px;
+  margin-bottom: 1.75rem;
+}
+
+.section-header-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.section-header-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.tech-tag-header {
+  background-color: var(--bg-subtle-blue);
+  color: var(--text-blue-tag);
+  border: 1px solid var(--border-blue-tint);
+  border-radius: var(--radius-sm);
+  padding: 0.2rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.725rem;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   5. Section 1: Overview & Active Viewport Targets
+   -------------------------------------------------------------------------- */
+.overview-section {
+  padding-top: 2rem;
+  padding-bottom: 1.5rem;
+}
+
+.overview-hero-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.hero-kicker-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--bg-subtle-blue);
+  border: 1px solid var(--border-blue-tint);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.725rem;
+  font-weight: 600;
+  color: var(--text-blue-tag);
+}
+
+.pill-dot {
+  color: var(--primary-blue);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.kicker-meta {
+  font-family: var(--font-mono);
+  font-size: 0.725rem;
+  color: var(--text-muted);
+}
+
+.hero-title {
+  font-size: 2.45rem;
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.hero-description {
+  font-size: 0.985rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 820px;
+  margin-bottom: 2rem;
+}
+
+.target-strip-header {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.07em;
+  margin-bottom: 0.85rem;
+}
+
+.target-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.target-card {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  transition: border-color var(--transition-fast);
+}
+
+.target-card:hover {
+  border-color: var(--primary-blue);
+}
+
+.target-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.target-svg {
+  width: 18px;
+  height: 18px;
+}
+
+.target-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.target-name {
+  font-size: 0.885rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.target-range {
+  font-family: var(--font-mono);
+  font-size: 0.725rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   6. Section 2: Responsive Layout Demonstration (6 Educational Cards)
+   -------------------------------------------------------------------------- */
+.layout-section {
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.responsive-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 Columns on Desktop */
+  gap: 1.5rem;
+}
+
+.principle-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.6rem 1.45rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.principle-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.card-num-badge {
+  background-color: var(--bg-subtle-blue);
+  color: var(--text-blue-tag);
+  border: 1px solid var(--border-blue-tint);
+  border-radius: var(--radius-sm);
+  padding: 0.15rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.725rem;
+  font-weight: 700;
+}
+
+.tech-tag {
+  background-color: var(--bg-tag-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.2rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.principle-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.65rem;
+  letter-spacing: -0.015em;
+}
+
+.principle-text {
+  font-size: 0.865rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  flex: 1;
+  margin-bottom: 1.35rem;
+}
+
+.principle-visual-box {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Specific Card Visual Simulations */
+.fluid-meter-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.685rem;
+  color: var(--text-muted);
+  width: 100%;
+}
+
+.meter-bar-fill {
+  background-color: var(--bg-subtle-blue);
+  color: var(--text-blue-tag);
+  border: 1px dashed var(--border-blue-tint);
+  border-radius: 3px;
+  padding: 0.15rem 0.6rem;
+  font-weight: 600;
+}
+
+.code-mini-box {
+  background-color: #0f172a;
+  border-color: #1e293b;
+  color: #38bdf8;
+  font-family: var(--font-mono);
+  font-size: 0.725rem;
+  justify-content: flex-start;
+  padding: 0.55rem 0.85rem;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.code-mini-box code {
+  color: #38bdf8;
+  white-space: nowrap;
+}
+
+.ratio-box {
+  border: 1px dashed var(--primary-blue);
+  background-color: var(--bg-subtle-blue);
+  color: var(--primary-blue);
+  font-family: var(--font-mono);
+  font-size: 0.725rem;
+  font-weight: 600;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.ratio-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.type-scale-box {
+  display: flex;
+  justify-content: space-around;
+  align-items: baseline;
+  color: var(--text-primary);
+  font-weight: 700;
+  width: 100%;
+}
+
+.font-preview-sm {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.font-preview-md {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.font-preview-lg {
+  font-size: 20px;
+  color: var(--primary-blue);
+}
+
+.grid-sim-box {
+  display: flex;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.grid-sim-track {
+  flex: 1;
+  height: 18px;
+  background-color: var(--border-blue-tint);
+  border-radius: 3px;
+}
+
+.logic-step-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.step-badge {
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+}
+
+.step-badge.base {
+  background-color: var(--bg-tag-muted);
+  color: var(--text-secondary);
+}
+
+.step-badge.enhanced {
+  background-color: var(--bg-subtle-blue);
+  color: var(--text-blue-tag);
+  font-weight: 700;
+}
+
+.step-plus {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   7. Section 3: Responsive Navigation Demonstration
+   -------------------------------------------------------------------------- */
+.nav-demo-section {
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.nav-demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.nav-demo-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.6rem 1.45rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.demo-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.demo-state-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.status-indicator-dot {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.status-indicator-dot.green {
+  color: var(--color-success);
+}
+
+.status-indicator-dot.blue {
+  color: var(--primary-blue);
+}
+
+.state-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.code-pill {
+  font-family: var(--font-mono);
+  font-size: 0.685rem;
+  color: var(--text-muted);
+  background-color: var(--bg-tag-muted);
+  border: 1px solid var(--border-subtle);
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-sm);
+}
+
+.demo-card-text {
+  font-size: 0.865rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 1.35rem;
+}
+
+/* Simulated UI Boxes */
+.simulated-header-box {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.25rem;
+  min-width: 0;
+}
+
+.desktop-sim {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 0.85rem;
+  min-width: 0;
+}
+
+.sim-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.sim-brand-logo {
+  background-color: var(--primary-blue);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.65rem;
+  padding: 0.15rem 0.35rem;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.sim-brand-text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.sim-desktop-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  min-width: 0;
+}
+
+.sim-link {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sim-link.active {
+  color: var(--primary-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Mobile Simulator */
+.sim-mobile-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sim-close-btn {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  border: 1px solid var(--border-blue-tint);
+  border-radius: 3px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-card);
+}
+
+.sim-expanded-drawer {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.85rem;
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.drawer-micro-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.2rem;
+}
+
+.drawer-link-item {
+  font-size: 0.775rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 3px;
+  color: var(--text-secondary);
+}
+
+.drawer-link-item.active {
+  background-color: var(--bg-subtle-blue);
+  color: var(--primary-blue);
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item-arrow {
+  font-size: 0.9rem;
+}
+
+.demo-card-footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.775rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin-top: auto;
+}
+
+.footer-check-icon {
+  color: var(--color-success);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.footer-info-icon {
+  color: var(--primary-blue);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   8. Section 4: Responsive Rules & Breakpoints
+   -------------------------------------------------------------------------- */
+.breakpoints-section {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.breakpoints-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tier-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.6rem 1.45rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tier-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.65rem;
+}
+
+.tier-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tier-badge {
+  background-color: var(--bg-tag-muted);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.15rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.tier-card:last-child .tier-badge {
+  background-color: var(--primary-blue);
+  color: #ffffff;
+  border-color: var(--primary-blue);
+}
+
+.tier-desc {
+  font-size: 0.835rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin-bottom: 1.15rem;
+  flex: 1;
+}
+
+.tier-code-block {
+  background-color: #0f172a;
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.75rem;
+  margin-bottom: 1rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tier-code-block code {
+  color: #38bdf8;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.tier-specs-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tier-specs-list li {
+  font-family: var(--font-mono);
+  font-size: 0.735rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+}
+
+.tier-specs-list li::before {
+  content: "•";
+  color: var(--primary-blue);
+  font-size: 1rem;
+  margin-right: 0.45rem;
+  line-height: 1;
+}
+
+/* Academic Note Box */
+.academic-note-box {
+  background-color: var(--bg-subtle-box);
+  border: 1px solid var(--border-blue-tint);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.note-icon {
+  color: var(--primary-blue);
+  font-size: 0.95rem;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.note-text {
+  font-size: 0.825rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   9. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--bg-page);
+  border-top: 1px solid var(--border-subtle);
+  padding: 1.5rem 0;
+  margin-top: auto;
+}
+
+.footer-container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.785rem;
+  color: var(--text-muted);
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.footer-dot {
+  color: var(--primary-blue);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+}
+
+.footer-sep {
+  color: var(--border-subtle);
+}
+
+/* ==========================================================================
+   10. RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   A. Tablet Tier Breakpoint (601px to 900px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 601px) and (max-width: 900px) {
+  .section-container,
+  .header-container,
+  .footer-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  /* Responsive 2-Column Grid Layout */
+  .responsive-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .nav-demo-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .breakpoints-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .target-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+
+  /* Condensed Desktop Navigation in Tablet Range */
+  .nav-hamburger-label {
+    display: none !important;
+  }
+
+  .nav-backdrop-overlay {
+    display: none !important;
+  }
+
+  .nav-menu {
+    display: flex !important;
+    position: static !important;
+    flex-direction: row !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    gap: 0.85rem;
+  }
+
+  .nav-link {
+    font-size: 0.825rem;
+  }
+
+  .desktop-sim {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .sim-desktop-links {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   B. Mobile Tier Breakpoint (<= 600px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  /* 1. Page Spacing & Container Widths */
+  .section-container,
+  .header-container,
+  .footer-container {
+    padding-left: 16px;
+    padding-right: 16px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .section {
+    padding: 1.75rem 0; /* Reduced vertical gap on mobile */
+  }
+
+  /* 2. Header & Accessible Hamburger Control */
+  .site-header {
+    height: var(--header-height);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .header-container {
+    min-height: 48px;
+    position: static;
+  }
+
+  .brand-group {
+    gap: 0.45rem;
+  }
+
+  .brand-title {
+    font-size: 0.925rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .task-badge {
+    font-size: 0.65rem;
+    padding: 0.15rem 0.35rem;
+  }
+
+  /* 44px x 44px Minimum Tap Target */
+  .nav-hamburger-label {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 12px 10px;
+  }
+
+  /* Mobile Dropdown Drawer - Attached compactly directly beneath sticky header */
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background-color: var(--bg-card);
+    border-bottom: 2px solid var(--primary-blue);
+    flex-direction: column;
+    padding: 0.85rem 1rem;
+    gap: 0.5rem;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+    z-index: 1001;
+  }
+
+  .nav-link-wrapper {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+  }
+
+  .nav-menu .nav-item {
+    width: 100%;
+  }
+
+  .nav-menu .nav-link {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    transition: all var(--transition-fast);
+  }
+
+  .nav-menu .nav-link:hover,
+  .nav-menu .nav-link:active,
+  .nav-menu .nav-link.active {
+    background-color: var(--bg-subtle-blue);
+    color: var(--primary-blue);
+    border-color: var(--border-blue-tint);
+  }
+
+  /* Checkbox Hack: Show Drawer & Morph Hamburger into '✕' */
+  .nav-toggle-checkbox:checked ~ .nav-menu {
+    display: flex;
+    animation: drawerSlideDown 0.2s ease-out;
+  }
+
+  .nav-toggle-checkbox:checked ~ .nav-backdrop-overlay {
+    display: block;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.4);
+    z-index: 999;
+  }
+
+  .nav-toggle-checkbox:checked + .nav-hamburger-label .hamburger-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle-checkbox:checked + .nav-hamburger-label .hamburger-bar:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  .nav-toggle-checkbox:checked + .nav-hamburger-label .hamburger-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .nav-hamburger-label:focus,
+  .nav-toggle-checkbox:focus-visible + .nav-hamburger-label {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 2px;
+  }
+
+  @keyframes drawerSlideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* 3. Section 1 Overview Sizing */
+  .overview-hero-card {
+    padding: 1.5rem 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .hero-kicker-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
+  .hero-title {
+    font-size: 1.7rem;
+    line-height: 1.22;
+    word-break: break-word;
+  }
+
+  .hero-description {
+    font-size: 0.915rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .target-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .target-card {
+    padding: 0.75rem 0.9rem;
+  }
+
+  .section-header-split {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: 1.4rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  /* 4. Six Educational Cards - Clean 1-Column Stack */
+  .responsive-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .principle-card {
+    padding: 1.25rem 1rem;
+    border-radius: var(--radius-md);
+    width: 100%;
+  }
+
+  .principle-title {
+    font-size: 1.05rem;
+  }
+
+  .principle-text {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    margin-bottom: 1rem;
+  }
+
+  .fluid-meter-box {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    justify-content: center;
+    font-size: 0.65rem;
+  }
+
+  .meter-bar-fill {
+    padding: 0.15rem 0.45rem;
+    font-size: 0.65rem;
+  }
+
+  .code-mini-box {
+    font-size: 0.68rem;
+    padding: 0.5rem 0.65rem;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .logic-step-box {
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 0.65rem;
+    gap: 0.35rem;
+  }
+
+  /* 5. Navigation Demonstration Panels - Prevent Long Element Overflow */
+  .nav-demo-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    width: 100%;
+  }
+
+  .nav-demo-card {
+    padding: 1.25rem 1rem;
+    border-radius: var(--radius-md);
+    width: 100%;
+  }
+
+  .demo-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .code-pill {
+    font-size: 0.65rem;
+    max-width: 100%;
+    word-break: break-all;
+  }
+
+  .desktop-sim {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.75rem;
+    width: 100%;
+  }
+
+  .sim-desktop-links {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .sim-link {
+    font-size: 0.72rem;
+  }
+
+  .mobile-sim {
+    padding: 0.75rem;
+    width: 100%;
+  }
+
+  .sim-expanded-drawer {
+    padding: 0.65rem;
+    width: 100%;
+  }
+
+  /* 6. Breakpoint Tier Cards */
+  .breakpoints-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .tier-card {
+    padding: 1.25rem 1rem;
+    border-radius: var(--radius-md);
+    width: 100%;
+  }
+
+  .tier-code-block {
+    padding: 0.5rem 0.65rem;
+    max-width: 100%;
+  }
+
+  .tier-code-block code {
+    font-size: 0.68rem;
+    word-break: break-word;
+    white-space: normal;
+  }
+
+  .academic-note-box {
+    padding: 0.85rem 1rem;
+    font-size: 0.78rem;
+    gap: 0.5rem;
+  }
+
+  /* 7. Footer */
+  .site-footer {
+    padding: 1.5rem 0;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .footer-left,
+  .footer-right {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   C. Desktop Tier Breakpoint (>= 901px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 901px) {
+  .section-container,
+  .header-container,
+  .footer-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .nav-hamburger-label {
+    display: none !important;
+  }
+
+  .nav-backdrop-overlay {
+    display: none !important;
+  }
+
+  .nav-menu {
+    display: flex !important;
+    position: static !important;
+    flex-direction: row !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   D. Accessibility: Reduced Motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

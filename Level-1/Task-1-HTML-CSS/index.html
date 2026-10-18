@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Web Foundations — Cognifyz Technologies Web Development Internship Level 1 Task 1: Semantic HTML5, modular CSS, and responsive design fundamentals." />
+  <title>Modern Web Development Fundamentals | Cognifyz Internship</title>
+
+  <!-- Google Fonts: Inter for clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navigation Bar -->
+  <header class="site-header">
+    <div class="header-container">
+      <!-- Brand Logo -->
+      <a href="#overview" class="brand-link" aria-label="Web Foundations Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Web Foundations</span>
+      </a>
+
+      <!-- Navigation Menu: Exactly three in-page links -->
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#overview" class="nav-link">Overview</a>
+          </li>
+          <li class="nav-item">
+            <a href="#core-concepts" class="nav-link">Core Concepts</a>
+          </li>
+          <li class="nav-item">
+            <a href="#newsletter" class="nav-link">Stay Updated</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- User Profile Avatar -->
+      <div class="header-profile" aria-label="Student Profile" role="img">
+        <svg class="profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main>
+    <!-- Section 1: Overview & Hero -->
+    <section id="overview" class="section hero-section">
+      <div class="section-container hero-grid">
+        <!-- Hero Left Column: Kicker, Heading, Paragraph, Actions & Document Checklist -->
+        <div class="hero-text-col">
+          <!-- Project Architecture Badge -->
+          <div class="project-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span class="badge-meta">Internship Project &bull; Level 1, Task 1</span>
+            <span class="badge-tag">HTML5 &amp; CSS3 Architecture</span>
+          </div>
+
+          <!-- Main Clear Heading -->
+          <h1 class="hero-title">Modern Web Development Fundamentals</h1>
+
+          <!-- Informative Explanatory Paragraph -->
+          <p class="hero-paragraph">
+            Understanding how HTML structure, CSS styling, and responsive design work together is the foundation of modern web engineering. HTML provides the semantic skeleton and accessibility layer, CSS controls visual layout and typography, and responsive techniques ensure content displays predictably across diverse screens.
+          </p>
+
+          <!-- Primary & Secondary Actions -->
+          <div class="hero-actions">
+            <a href="#core-concepts" class="btn btn-primary">
+              Explore Core Concepts <span class="btn-arrow" aria-hidden="true">&darr;</span>
+            </a>
+            <a href="#newsletter" class="btn btn-secondary">
+              Developer Bulletin <span class="btn-icon" aria-hidden="true">&#9993;</span>
+            </a>
+          </div>
+
+          <!-- Document Checklist Box -->
+          <div class="checklist-card">
+            <div class="checklist-header">DOCUMENT CHECKLIST</div>
+            <div class="checklist-items">
+              <div class="checklist-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                <span>Semantic Tree</span>
+              </div>
+              <div class="checklist-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                <span>Modular CSS</span>
+              </div>
+              <div class="checklist-item">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                <span>Mobile Viewport</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Column: Approved Workspace Image & Caption -->
+        <div class="hero-image-col">
+          <figure class="hero-figure">
+            <img 
+              src="images/workspace.jpg" 
+              alt="A practical workspace demonstrating semantic markup, modular CSS stylesheets, and responsive viewport planning" 
+              class="hero-img"
+              width="640"
+              height="480"
+              loading="eager"
+            />
+            <figcaption class="hero-caption">
+              <span class="info-symbol" aria-hidden="true">&#9432;</span>
+              <span>A practical workspace demonstrating semantic markup, modular CSS stylesheets, and responsive viewport planning.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Core Concepts (Educational Cards) -->
+    <section id="core-concepts" class="section concepts-section">
+      <div class="section-container">
+        <!-- Section Kicker and Header -->
+        <div class="concepts-header">
+          <span class="kicker-label">FOUNDATIONS</span>
+          <h2 class="section-title">Core Concepts</h2>
+          <p class="section-subtitle">The three pillars that define modern front-end documents.</p>
+        </div>
+
+        <!-- 3 Educational Concept Cards -->
+        <div class="concepts-grid">
+          <!-- Card 1: HTML Structure -->
+          <article class="concept-card">
+            <div class="card-icon-badge" aria-hidden="true">
+              <svg class="card-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 class="card-heading">HTML Structure</h3>
+            <p class="card-body">
+              Semantic HTML elements like <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, and <code>&lt;article&gt;</code> give structure and meaning to web content, improving accessibility and SEO while establishing the document hierarchy.
+            </p>
+            <div class="card-tag-pill">
+              Semantic Markup &bull; Document Tree &bull; Accessibility
+            </div>
+          </article>
+
+          <!-- Card 2: CSS Styling -->
+          <article class="concept-card">
+            <div class="card-icon-badge" aria-hidden="true">
+              <svg class="card-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                <path d="M2 12h20"></path>
+              </svg>
+            </div>
+            <h3 class="card-heading">CSS Styling</h3>
+            <p class="card-body">
+              Cascading Style Sheets separate presentation from structure, defining color palettes, typographic scales, spacing systems, and component states through clean, maintainable rules.
+            </p>
+            <div class="card-tag-pill">
+              Box Model &bull; Selectors &bull; Visual Hierarchy
+            </div>
+          </article>
+
+          <!-- Card 3: Responsive Design -->
+          <article class="concept-card">
+            <div class="card-icon-badge" aria-hidden="true">
+              <svg class="card-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3 class="card-heading">Responsive Design</h3>
+            <p class="card-body">
+              Flexible grid layouts, percentage-based widths, and media queries ensure interfaces adapt fluidly between desktop monitors, tablets, and mobile smartphones without horizontal overflow.
+            </p>
+            <div class="card-tag-pill">
+              Fluid Grids &bull; Media Queries &bull; Mobile-First
+            </div>
+          </article>
+        </div>
+
+        <!-- Compliance & Standards Information Strip -->
+        <div class="standards-strip">
+          <div class="standards-left">
+            <div class="standards-icon-box" aria-hidden="true">
+              <svg class="standards-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+                <path d="m9 10 2 2 4-4"></path>
+              </svg>
+            </div>
+            <div class="standards-info">
+              <div class="standards-title">W3C Compliance &amp; Clean Syntax</div>
+              <div class="standards-subtitle">Verified with the official markup validator service.</div>
+            </div>
+          </div>
+          <div class="standards-tags">
+            <span class="tech-tag">UTF-8</span>
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">CSS Variables</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Stay Updated Form -->
+    <section id="newsletter" class="section form-section">
+      <div class="section-container">
+        <div class="newsletter-card">
+          <!-- Top Envelope Badge -->
+          <div class="envelope-badge" aria-hidden="true">
+            <svg class="envelope-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </div>
+
+          <h2 class="form-title">Stay Updated</h2>
+          <p class="form-description">
+            Join our student developer bulletin for curated notes on HTML5 standards, CSS specifications, and internship project updates.
+          </p>
+
+          <!-- Form with exactly one email input and one submit button -->
+          <form id="subscribeForm" class="email-form" novalidate>
+            <label for="subscriberEmail" class="form-label">Email Address</label>
+            <div class="input-action-row">
+              <input 
+                type="email" 
+                id="subscriberEmail" 
+                name="email" 
+                class="email-input" 
+                placeholder="student@university.edu" 
+                required 
+                autocomplete="email"
+              />
+              <button type="submit" id="submitBtn" class="btn btn-primary submit-btn">
+                Subscribe <span class="submit-arrow" aria-hidden="true">&#10148;</span>
+              </button>
+            </div>
+
+            <!-- Client-side feedback notification container -->
+            <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+            <p class="privacy-note">We respect your inbox. Unsubscribe at any time.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-copy">
+        Cognifyz Technologies Web Development Internship &mdash; Level 1, Task 1 | Built with HTML &amp; CSS
+      </div>
+      <div class="footer-badges">
+        <span class="footer-pill">Level 1</span>
+        <span class="footer-pill">Task 1</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Client-side interaction script -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cognifyz Web Development Internship - Level 2 Task 2: Pure HTML5 and CSS3 Responsive Web Design and CSS-only Hamburger Navigation." />
+  <title>Responsive Web Design | Cognifyz Level 2 — Task 2</title>
+
+  <!-- Google Fonts: Inter and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Pure Custom CSS Stylesheet (No external frameworks or JavaScript) -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Semantic Header with Web Foundations Branding and CSS-Only Hamburger Menu -->
+  <header class="site-header">
+    <div class="header-container">
+      <!-- Brand & Task Badge -->
+      <div class="brand-group">
+        <a href="#overview" class="brand-link" aria-label="Web Foundations Home">
+          <div class="brand-badge-icon" aria-hidden="true">WF</div>
+          <span class="brand-title">Web Foundations</span>
+        </a>
+        <span class="task-badge">L2 &bull; T2</span>
+      </div>
+
+      <!-- Navigation: Desktop Horizontal + CSS-Only Accessible Mobile Hamburger -->
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <!-- Pure CSS Checkbox Toggle Hack -->
+        <input 
+          type="checkbox" 
+          id="navToggleCheckbox" 
+          class="nav-toggle-checkbox" 
+          aria-label="Toggle navigation menu" 
+        />
+        <label 
+          for="navToggleCheckbox" 
+          class="nav-hamburger-label" 
+          tabindex="0" 
+          role="button" 
+          aria-controls="primaryNavMenu" 
+          aria-label="Toggle mobile navigation menu"
+        >
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </label>
+
+        <!-- Tap-away backdrop to close drawer on mobile -->
+        <label for="navToggleCheckbox" class="nav-backdrop-overlay" aria-hidden="true"></label>
+
+        <!-- Navigation Menu List -->
+        <ul id="primaryNavMenu" class="nav-menu">
+          <li class="nav-item">
+            <label for="navToggleCheckbox" class="nav-link-wrapper">
+              <a href="#overview" class="nav-link active">Overview</a>
+            </label>
+          </li>
+          <li class="nav-item">
+            <label for="navToggleCheckbox" class="nav-link-wrapper">
+              <a href="#responsive-layout" class="nav-link">Responsive Layout</a>
+            </label>
+          </li>
+          <li class="nav-item">
+            <label for="navToggleCheckbox" class="nav-link-wrapper">
+              <a href="#navigation-demo" class="nav-link">Navigation Demo</a>
+            </label>
+          </li>
+          <li class="nav-item">
+            <label for="navToggleCheckbox" class="nav-link-wrapper">
+              <a href="#breakpoints" class="nav-link">Breakpoints</a>
+            </label>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="main-content">
+    <!-- Section 1: Overview & Active Viewport Targets -->
+    <section id="overview" class="section overview-section">
+      <div class="section-container">
+        <!-- Overview Card Container -->
+        <div class="overview-hero-card">
+          <div class="hero-kicker-row">
+            <div class="kicker-pill">
+              <span class="pill-dot" aria-hidden="true">&bull;</span>
+              <span>Cognifyz Internship &bull; Level 2 &bull; Task 2</span>
+            </div>
+            <span class="kicker-meta">Project: Viewport Lab</span>
+          </div>
+
+          <h1 class="hero-title">One Page, Every Screen.</h1>
+
+          <p class="hero-description">
+            Responsive web design adapts page layouts, images, and visual elements seamlessly to different viewport sizes. By utilizing fluid grids, CSS media queries, and responsive assets, a single codebase delivers an optimal viewing, reading, and navigation experience from compact smartphones to ultra-wide desktop monitors.
+          </p>
+
+          <!-- Active Breakpoint Targets Indicator Cards -->
+          <div class="target-strip-header">ACTIVE BREAKPOINT TARGETS</div>
+          <div class="target-cards-grid">
+            <!-- Mobile Target -->
+            <div class="target-card">
+              <div class="target-icon-box" aria-hidden="true">
+                <svg class="target-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+              </div>
+              <div class="target-info">
+                <span class="target-name">Mobile Viewport</span>
+                <span class="target-range">&le; 600px width</span>
+              </div>
+            </div>
+
+            <!-- Tablet Target -->
+            <div class="target-card">
+              <div class="target-icon-box" aria-hidden="true">
+                <svg class="target-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+              </div>
+              <div class="target-info">
+                <span class="target-name">Tablet Viewport</span>
+                <span class="target-range">601px &ndash; 900px</span>
+              </div>
+            </div>
+
+            <!-- Desktop Target -->
+            <div class="target-card">
+              <div class="target-icon-box" aria-hidden="true">
+                <svg class="target-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <div class="target-info">
+                <span class="target-name">Desktop Viewport</span>
+                <span class="target-range">&gt; 900px width</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Responsive Layout Demonstration (6 Educational Cards) -->
+    <section id="responsive-layout" class="section layout-section">
+      <div class="section-container">
+        <!-- Section Header -->
+        <div class="section-header-split">
+          <div>
+            <div class="section-kicker">SECTION 2 &bull; CORE PRINCIPLES</div>
+            <h2 class="section-title">Responsive Layout Demonstration</h2>
+          </div>
+          <div class="section-header-note">
+            Multi-column on desktop (3 cols), balanced on tablet (2 cols), single column on mobile (1 col).
+          </div>
+        </div>
+
+        <!-- 6 Responsive Educational Cards Grid -->
+        <div class="responsive-cards-grid">
+          <!-- Card 01: Fluid Layouts -->
+          <article class="principle-card">
+            <div class="principle-card-top">
+              <span class="card-num-badge">01</span>
+              <span class="tech-tag">width: 100%</span>
+            </div>
+            <h3 class="principle-title">Fluid Layouts</h3>
+            <p class="principle-text">
+              Content adapts smoothly to the available screen width using relative units such as percentages, fractions, or vw instead of rigid fixed-pixel values.
+            </p>
+            <div class="principle-visual-box fluid-meter-box">
+              <span class="meter-label">min: 320px</span>
+              <span class="meter-bar-fill">fluid span</span>
+              <span class="meter-label">max: 1280px</span>
+            </div>
+          </article>
+
+          <!-- Card 02: Media Queries -->
+          <article class="principle-card">
+            <div class="principle-card-top">
+              <span class="card-num-badge">02</span>
+              <span class="tech-tag">@media</span>
+            </div>
+            <h3 class="principle-title">Media Queries</h3>
+            <p class="principle-text">
+              CSS rules activate conditionally at specific viewport breakpoints, shifting typography scales, hiding optional chrome, or rearranging component ordering.
+            </p>
+            <div class="principle-visual-box code-mini-box">
+              <code>@media (min-width: 601px) { ... }</code>
+            </div>
+          </article>
+
+          <!-- Card 03: Flexible Images -->
+          <article class="principle-card">
+            <div class="principle-card-top">
+              <span class="card-num-badge">03</span>
+              <span class="tech-tag">max-width: 100%</span>
+            </div>
+            <h3 class="principle-title">Flexible Images</h3>
+            <p class="principle-text">
+              Images scale proportionally within parent containers without overflowing. Setting height: auto ensures intrinsic aspect ratio preservation.
+            </p>
+            <div class="principle-visual-box ratio-box">
+              <svg class="ratio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Responsive Aspect Ratio</span>
+            </div>
+          </article>
+
+          <!-- Card 04: Responsive Typography -->
+          <article class="principle-card">
+            <div class="principle-card-top">
+              <span class="card-num-badge">04</span>
+              <span class="tech-tag">clamp(1rem, ...)</span>
+            </div>
+            <h3 class="principle-title">Responsive Typography</h3>
+            <p class="principle-text">
+              Type scales gracefully to retain optimal line lengths and comfortable legibility across viewports using modern CSS rem, vw, or fluid clamp calculations.
+            </p>
+            <div class="principle-visual-box type-scale-box">
+              <span class="font-preview-sm">Aa (14px)</span>
+              <span class="font-preview-md">Aa (16px)</span>
+              <span class="font-preview-lg">Aa (20px)</span>
+            </div>
+          </article>
+
+          <!-- Card 05: Grid and Flexbox -->
+          <article class="principle-card">
+            <div class="principle-card-top">
+              <span class="card-num-badge">05</span>
+              <span class="tech-tag">display: grid</span>
+            </div>
+            <h3 class="principle-title">Grid and Flexbox</h3>
+            <p class="principle-text">
+              Layout engines handle dynamic space redistribution. Flexbox provides one-dimensional linear flow, while CSS Grid constructs robust two-dimensional layouts with auto-fill columns.
+            </p>
+            <div class="principle-visual-box grid-sim-box">
+              <div class="grid-sim-track"></div>
+              <div class="grid-sim-track"></div>
+              <div class="grid-sim-track"></div>
+            </div>
+          </article>
+
+          <!-- Card 06: Mobile-First Design -->
+          <article class="principle-card">
+            <div class="principle-card-top">
+              <span class="card-num-badge">06</span>
+              <span class="tech-tag">min-width logic</span>
+            </div>
+            <h3 class="principle-title">Mobile-First Design</h3>
+            <p class="principle-text">
+              Design and code start with the narrowest viewport constraints, layering progressively enhanced styles and grid tracks as viewport width expands.
+            </p>
+            <div class="principle-visual-box logic-step-box">
+              <span class="step-badge base">Base (Mobile)</span>
+              <span class="step-plus">+</span>
+              <span class="step-badge enhanced">Enhanced (Desktop)</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Responsive Navigation Demonstration -->
+    <section id="navigation-demo" class="section nav-demo-section">
+      <div class="section-container">
+        <!-- Section Header -->
+        <div class="section-header-split">
+          <div>
+            <div class="section-kicker">SECTION 3 &bull; PATTERN COMPARISON</div>
+            <h2 class="section-title">Responsive Navigation Demonstration</h2>
+          </div>
+          <div class="tech-tag-header">CSS-only Responsive Nav</div>
+        </div>
+        <p class="section-subtitle">
+          Side-by-side architectural visualization comparing the horizontal desktop header bar with the expandable vertical drawer pattern on mobile screens.
+        </p>
+
+        <!-- Side-by-side Navigation Demonstration Panels -->
+        <div class="nav-demo-grid">
+          <!-- Desktop State Panel -->
+          <div class="nav-demo-card">
+            <div class="demo-card-header">
+              <div class="demo-state-indicator">
+                <span class="status-indicator-dot green" aria-hidden="true">&bull;</span>
+                <span class="state-title">Desktop State (&gt; 900px)</span>
+              </div>
+              <span class="code-pill">display: flex; flex-direction: row</span>
+            </div>
+
+            <p class="demo-card-text">
+              On wider screens, navigation items render horizontally inline alongside the brand mark with ample whitespace and direct one-click accessibility.
+            </p>
+
+            <!-- Visual Desktop Header Simulation -->
+            <div class="simulated-header-box desktop-sim">
+              <div class="sim-brand">
+                <div class="sim-brand-logo">WF</div>
+                <span class="sim-brand-text">Web Foundations</span>
+              </div>
+              <div class="sim-desktop-links">
+                <span class="sim-link active">Overview</span>
+                <span class="sim-link">Responsive Layout</span>
+                <span class="sim-link">Navigation Demo</span>
+              </div>
+            </div>
+
+            <div class="demo-card-footer">
+              <span class="footer-check-icon">&check;</span>
+              <span>All 3 destinations permanently visible with zero interaction delay.</span>
+            </div>
+          </div>
+
+          <!-- Mobile State Panel -->
+          <div class="nav-demo-card">
+            <div class="demo-card-header">
+              <div class="demo-state-indicator">
+                <span class="status-indicator-dot blue" aria-hidden="true">&bull;</span>
+                <span class="state-title">Mobile State (&le; 600px)</span>
+              </div>
+              <span class="code-pill">hamburger toggle + stacked</span>
+            </div>
+
+            <p class="demo-card-text">
+              Horizontal links collapse behind an accessible hamburger icon. Activating the trigger expands a full vertical drawer.
+            </p>
+
+            <!-- Visual Mobile Header & Drawer Simulation -->
+            <div class="simulated-header-box mobile-sim">
+              <div class="sim-mobile-bar">
+                <div class="sim-brand">
+                  <div class="sim-brand-logo">WF</div>
+                  <span class="sim-brand-text">Web Foundations</span>
+                </div>
+                <div class="sim-close-btn" aria-hidden="true">&times;</div>
+              </div>
+
+              <!-- Expanded Vertical Drawer Simulation -->
+              <div class="sim-expanded-drawer">
+                <div class="drawer-micro-label">EXPANDED STATE:</div>
+                <div class="drawer-link-item active">
+                  <span>1. Overview</span>
+                  <span class="item-arrow">&rsaquo;</span>
+                </div>
+                <div class="drawer-link-item">2. Responsive Layout</div>
+                <div class="drawer-link-item">3. Navigation Demo</div>
+              </div>
+            </div>
+
+            <div class="demo-card-footer">
+              <span class="footer-info-icon">&#9432;</span>
+              <span>CSS-only toggle implementable via the :checked checkbox hack or disclosure button.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Responsive Rules & Breakpoints -->
+    <section id="breakpoints" class="section breakpoints-section">
+      <div class="section-container">
+        <!-- Section Header -->
+        <div class="section-kicker">SECTION 4 &bull; MEDIA QUERY ARCHITECTURE</div>
+        <h2 class="section-title">Responsive Rules &amp; Breakpoints</h2>
+        <p class="section-subtitle">
+          Demonstration breakpoints established for the Cognifyz Level 2 Task 2 curriculum exercise.
+        </p>
+
+        <!-- 3 Breakpoint Architecture Cards -->
+        <div class="breakpoints-cards-grid">
+          <!-- Mobile Tier -->
+          <div class="tier-card">
+            <div class="tier-card-top">
+              <h3 class="tier-name">Mobile Tier</h3>
+              <span class="tier-badge">&le; 600px</span>
+            </div>
+            <p class="tier-desc">
+              Targeted at compact smartphones in portrait orientation. Prioritizes single-column stacking and hidden drawer menus.
+            </p>
+            <div class="tier-code-block">
+              <code>@media (max-width: 600px)</code>
+            </div>
+            <ul class="tier-specs-list">
+              <li>Columns: 1 Column</li>
+              <li>Nav: Hamburger Toggle</li>
+              <li>Padding: 16px horizontal</li>
+            </ul>
+          </div>
+
+          <!-- Tablet Tier -->
+          <div class="tier-card">
+            <div class="tier-card-top">
+              <h3 class="tier-name">Tablet Tier</h3>
+              <span class="tier-badge">601px &ndash; 900px</span>
+            </div>
+            <p class="tier-desc">
+              Targeted at small tablets, foldables, and landscape phones. Adapts grids to comfortable 2-column distributions.
+            </p>
+            <div class="tier-code-block">
+              <code>@media (min-width: 601px) and (max-width: 900px)</code>
+            </div>
+            <ul class="tier-specs-list">
+              <li>Columns: 2 Columns</li>
+              <li>Nav: Condensed Bar</li>
+              <li>Padding: 24px horizontal</li>
+            </ul>
+          </div>
+
+          <!-- Desktop Tier -->
+          <div class="tier-card">
+            <div class="tier-card-top">
+              <h3 class="tier-name">Desktop Tier</h3>
+              <span class="tier-badge">&gt; 900px</span>
+            </div>
+            <p class="tier-desc">
+              Targeted at standard laptops and desktop displays. Unlocks full 3-column content grids and persistent horizontal navigation.
+            </p>
+            <div class="tier-code-block">
+              <code>@media (min-width: 901px)</code>
+            </div>
+            <ul class="tier-specs-list">
+              <li>Columns: 3 Columns</li>
+              <li>Nav: Full Horizontal Row</li>
+              <li>Padding: 32px horizontal</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Academic Note Box -->
+        <div class="academic-note-box">
+          <span class="note-icon" aria-hidden="true">&#9432;</span>
+          <p class="note-text">
+            <strong>Academic Note:</strong> These ranges are designated demonstration breakpoints for this Level 2 exercise. In industry practice, breakpoints should be derived organically from content layout boundaries rather than fixed device widths.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Internship Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <span class="footer-dot" aria-hidden="true">&bull;</span>
+        <span>Cognifyz Technologies Web Development Internship &mdash; Level 2, Task 2</span>
+      </div>
+      <div class="footer-right">
+        <span>Curriculum Track: Responsive Web Design</span>
+        <span class="footer-sep">|</span>
+        <span>Antigravity IDE Ready</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

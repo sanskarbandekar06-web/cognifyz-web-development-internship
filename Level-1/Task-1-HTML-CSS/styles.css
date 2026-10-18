@@ -1,0 +1,872 @@
+/* ==========================================================================
+   COGNIFYZ TECHNOLOGIES INTERNSHIP — LEVEL 1, TASK 1: HTML & CSS
+   APPROVED REFERENCE DESIGN: Google Stitch Implementation
+   Stylesheet: styles.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens & CSS Variables
+   -------------------------------------------------------------------------- */
+:root {
+  /* Color Palette matching approved Stitch visual reference */
+  --bg-page: #f8fafc;
+  --bg-white: #ffffff;
+  --bg-subtle-blue: #eff6ff;
+  --bg-subtle-box: #f0f5ff;
+  --bg-tag-muted: #f1f5f9;
+
+  --border-subtle: #e2e8f0;
+  --border-blue-tint: #dbeafe;
+  --border-input: #cbd5e1;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-subtle: #94a3b8;
+  --text-blue-tag: #1e40af;
+
+  /* Primary Brand Blue */
+  --primary-blue: #0b57d0;
+  --primary-blue-hover: #0944a6;
+  --primary-blue-focus: rgba(11, 87, 208, 0.15);
+
+  /* Status Colors */
+  --color-success: #15803d;
+  --bg-success: #f0fdf4;
+  --border-success: #bbf7d0;
+
+  --color-error: #b91c1c;
+  --bg-error: #fef2f2;
+  --border-error: #fecaca;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  /* Layout */
+  --container-max-width: 1080px;
+  --header-height: 64px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-float: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease-in-out;
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Document Setup
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Header & Navigation (3 Links + Brand + Profile)
+   -------------------------------------------------------------------------- */
+.site-header {
+  height: var(--header-height);
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(248, 250, 252, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+.header-container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Brand Link */
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--primary-blue);
+  display: inline-block;
+}
+
+.brand-name {
+  font-weight: 700;
+}
+
+/* Primary Navigation with exactly 3 links */
+.site-nav {
+  display: flex;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.nav-link {
+  font-size: 0.925rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+}
+
+/* User Profile Avatar */
+.header-profile {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background-color: var(--primary-blue);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.header-profile:hover {
+  background-color: var(--primary-blue-hover);
+}
+
+.profile-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Section Shared Containers
+   -------------------------------------------------------------------------- */
+main {
+  flex: 1;
+}
+
+.section {
+  padding: 3.5rem 0;
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.section-container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. Hero Section (Two-Column Layout, Badge, Heading, Checklist, Image)
+   -------------------------------------------------------------------------- */
+.hero-section {
+  padding-top: 2.75rem;
+  padding-bottom: 3.5rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.25rem;
+  align-items: start;
+}
+
+.hero-text-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Project Badge */
+.project-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.5rem;
+  background-color: var(--bg-subtle-blue);
+  border: 1px solid var(--border-blue-tint);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.65rem;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-blue-tag);
+}
+
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--primary-blue);
+  display: inline-block;
+}
+
+.badge-meta {
+  font-weight: 500;
+}
+
+.badge-tag {
+  font-weight: 600;
+}
+
+/* Hero Heading */
+.hero-title {
+  font-size: 2.35rem;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 1.15rem;
+}
+
+/* Hero Paragraph */
+.hero-paragraph {
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  margin-bottom: 1.75rem;
+}
+
+/* Hero Actions / Buttons */
+.hero-actions {
+  display: flex;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: var(--primary-blue);
+  color: #ffffff;
+  border: 1px solid var(--primary-blue);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-blue-hover);
+  border-color: var(--primary-blue-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-white);
+  color: var(--text-primary);
+  border: 1px solid var(--border-input);
+}
+
+.btn-secondary:hover {
+  background-color: #f8fafc;
+  border-color: var(--text-muted);
+}
+
+.btn-arrow {
+  font-size: 1rem;
+}
+
+.btn-icon {
+  font-size: 0.95rem;
+}
+
+/* Document Checklist Box */
+.checklist-card {
+  background-color: var(--bg-subtle-box);
+  border: 1px solid var(--border-blue-tint);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.25rem;
+}
+
+.checklist-header {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.6rem;
+}
+
+.checklist-items {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.835rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.check-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--primary-blue);
+  flex-shrink: 0;
+}
+
+/* Hero Right Column: Image & Caption */
+.hero-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.hero-caption {
+  margin-top: 0.65rem;
+  font-size: 0.76rem;
+  color: var(--text-caption);
+  line-height: 1.45;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.info-symbol {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. Core Concepts Section (Kicker, 3 Cards, Standards Strip)
+   -------------------------------------------------------------------------- */
+.concepts-section {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.concepts-header {
+  margin-bottom: 2rem;
+}
+
+.kicker-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.section-subtitle {
+  font-size: 0.925rem;
+  color: var(--text-muted);
+}
+
+/* 3 Concept Cards Grid */
+.concepts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.concept-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.5rem 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
+}
+
+.card-icon-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle-blue);
+  color: var(--primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.card-svg {
+  width: 18px;
+  height: 18px;
+}
+
+.card-heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.015em;
+}
+
+.card-body {
+  font-size: 0.875rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  flex: 1;
+  margin-bottom: 1.5rem;
+}
+
+.card-body code {
+  background-color: var(--bg-tag-muted);
+  color: var(--text-primary);
+  padding: 0.1rem 0.35rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.825em;
+  font-family: var(--font-mono);
+  border: 1px solid var(--border-subtle);
+}
+
+.card-tag-pill {
+  background-color: var(--bg-subtle-blue);
+  border: 1px solid var(--border-blue-tint);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-blue-tag);
+}
+
+/* Compliance / Standards Information Strip */
+.standards-strip {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-card);
+  gap: 1rem;
+}
+
+.standards-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.standards-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle-blue);
+  color: var(--primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.standards-svg {
+  width: 18px;
+  height: 18px;
+}
+
+.standards-title {
+  font-size: 0.925rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.standards-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.standards-tags {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tech-tag {
+  background-color: var(--bg-tag-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.725rem;
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   7. Stay Updated Form Section
+   -------------------------------------------------------------------------- */
+.form-section {
+  padding-top: 2rem;
+  padding-bottom: 4.5rem;
+}
+
+.newsletter-card {
+  max-width: 620px;
+  margin: 0 auto;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2.75rem 2.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.envelope-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle-blue);
+  color: var(--primary-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.envelope-svg {
+  width: 20px;
+  height: 20px;
+}
+
+.form-title {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.form-description {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 490px;
+  margin: 0 auto 1.75rem auto;
+}
+
+.email-form {
+  max-width: 440px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.form-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.input-action-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.email-input {
+  flex: 1;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-input);
+  color: var(--text-primary);
+  padding: 0.72rem 0.95rem;
+  border-radius: var(--radius-md);
+  font-size: 0.925rem;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.email-input::placeholder {
+  color: var(--text-subtle);
+}
+
+.email-input:focus {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px var(--primary-blue-focus);
+}
+
+.email-input.is-invalid {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+}
+
+.email-input.is-valid {
+  border-color: var(--color-success);
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
+}
+
+.submit-btn {
+  padding: 0.72rem 1.35rem;
+  font-size: 0.925rem;
+}
+
+.submit-arrow {
+  font-size: 0.85rem;
+}
+
+.privacy-note {
+  font-size: 0.76rem;
+  color: var(--text-subtle);
+  text-align: center;
+  margin-top: 0.85rem;
+}
+
+/* Accessible Feedback Box */
+.form-feedback {
+  min-height: 1.25rem;
+  font-size: 0.825rem;
+  margin-top: 0.6rem;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  display: none;
+}
+
+.form-feedback.is-visible {
+  display: block;
+  padding: 0.55rem 0.85rem;
+}
+
+.form-feedback.success {
+  background-color: var(--bg-success);
+  border: 1px solid var(--border-success);
+  color: var(--color-success);
+}
+
+.form-feedback.error {
+  background-color: var(--bg-error);
+  border: 1px solid var(--border-error);
+  color: var(--color-error);
+}
+
+/* --------------------------------------------------------------------------
+   8. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--bg-page);
+  border-top: 1px solid var(--border-subtle);
+  padding: 1.75rem 0;
+  margin-top: auto;
+}
+
+.footer-container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-copy {
+  font-size: 0.825rem;
+  color: var(--text-muted);
+}
+
+.footer-badges {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.footer-pill {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.2rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.725rem;
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   9. Responsive Design & Media Queries
+   -------------------------------------------------------------------------- */
+
+/* Tablet (<= 860px) */
+@media (max-width: 860px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-figure {
+    max-width: 580px;
+  }
+
+  .concepts-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .standards-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+}
+
+/* Mobile (<= 580px) */
+@media (max-width: 580px) {
+  .site-header {
+    height: auto;
+    padding: 0.75rem 0;
+  }
+
+  .header-container {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .nav-list {
+    gap: 0.85rem;
+  }
+
+  .nav-link {
+    font-size: 0.85rem;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .hero-paragraph {
+    font-size: 0.9rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .checklist-items {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .newsletter-card {
+    padding: 2rem 1.25rem;
+  }
+
+  .input-action-row {
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .submit-btn {
+    width: 100%;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+}

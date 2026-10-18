@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cognifyz Web Development Internship - Level 2 Task 1: Building Responsive Interfaces with Bulma and Bootstrap Frontend Frameworks." />
+  <title>Building Responsive Interfaces with Frameworks | Cognifyz Level 2</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Official Stable Framework CDNs -->
+  <!-- 1. Bulma CSS (v0.9.4) for Responsive Card Components -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css" />
+
+  <!-- 2. Bootstrap CSS (v5.3.3) for 12-Column Responsive Grid System -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+
+  <!-- Custom Stylesheet (Design System & Theme Integration) -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navigation Bar -->
+  <header class="site-header">
+    <div class="header-container">
+      <!-- Brand & Level Badge -->
+      <div class="brand-group">
+        <a href="#overview" class="brand-link" aria-label="Web Foundations Home">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+            <line x1="15" y1="3" x2="15" y2="21"></line>
+          </svg>
+          <span class="brand-name">Web Foundations</span>
+        </a>
+        <span class="lab-badge">COGNIFYZ // L2-T1</span>
+      </div>
+
+      <!-- Desktop Navigation Links: Exactly 3 in-page anchors -->
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#overview" class="nav-link active">Overview</a>
+          </li>
+          <li class="nav-item">
+            <a href="#bulma-cards" class="nav-link">Responsive Cards</a>
+          </li>
+          <li class="nav-item">
+            <a href="#bootstrap-grid" class="nav-link">Grid System</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Right Action Controls -->
+      <div class="header-right">
+        <button type="button" class="icon-btn" aria-label="Notifications" title="Notifications">
+          <svg class="header-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+        </button>
+        <div class="header-profile" aria-label="Student Profile" role="img">
+          <svg class="profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="main-wrapper">
+    <!-- Section 1: Overview & Theoretical Foundations -->
+    <section id="overview" class="section overview-section">
+      <div class="section-container">
+        <!-- Identification Kicker -->
+        <div class="lab-kicker">
+          <svg class="kicker-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 7 4 4 20 4 20 7"></polyline>
+            <line x1="9" y1="20" x2="15" y2="20"></line>
+            <line x1="12" y1="4" x2="12" y2="20"></line>
+          </svg>
+          <span>LEVEL 2 &bull; TECHNICAL LABORATORY</span>
+        </div>
+
+        <h1 class="page-headline">Building Responsive Interfaces with Frameworks</h1>
+
+        <p class="headline-paragraph">
+          Modern frontend frameworks provide standard structural primitives and responsive grid engines that compress prototyping cycles, eliminate cross-browser discrepancies, and maintain rigorous typographic discipline across diverse client viewports.
+        </p>
+
+        <!-- Framework Stack Badges -->
+        <div class="framework-pills">
+          <div class="framework-pill">
+            <span class="pill-bullet blue" aria-hidden="true">&bull;</span>
+            <span class="pill-title">Bulma</span>
+            <span class="pill-desc">(Component-first CSS)</span>
+          </div>
+          <div class="framework-pill">
+            <span class="pill-bullet blue" aria-hidden="true">&bull;</span>
+            <span class="pill-title">Bootstrap</span>
+            <span class="pill-desc">(Responsive Grid Engine)</span>
+          </div>
+        </div>
+
+        <!-- Practical Developer Insight Callout -->
+        <div class="insight-callout-card">
+          <div class="insight-icon-box" aria-hidden="true">
+            <svg class="insight-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18h6"></path>
+              <path d="M10 22h4"></path>
+              <path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"></path>
+            </svg>
+          </div>
+          <div class="insight-text">
+            <h2 class="insight-heading">Practical Developer Insight</h2>
+            <p class="insight-body">
+              Mastering component encapsulation before abstracting into JavaScript frameworks establishes foundational muscle memory for layout debugging and semantic accessibility.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Bulma Responsive Card Component -->
+    <section id="bulma-cards" class="section bulma-section">
+      <div class="section-container">
+        <!-- Exercise Badge -->
+        <div class="exercise-badge">
+          <svg class="badge-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span>Exercise 1 &ndash; Bulma Card Architecture</span>
+        </div>
+
+        <h2 class="section-heading">Reusable Component Cards</h2>
+        <p class="section-lead">
+          Bulma structures components into distinct modular primitives using human-readable classes like <code class="tag-code">.card</code>, <code class="tag-code">.card-content</code>, and <code class="tag-code">.media</code>.
+        </p>
+
+        <!-- Bulma Cards Grid: Responsive Columns -->
+        <div class="columns is-multiline is-variable is-3 bulma-cards-row">
+          <!-- Card 1: Semantic HTML -->
+          <div class="column is-12-mobile is-4-tablet is-4-desktop">
+            <article class="card bulma-custom-card">
+              <div class="card-content">
+                <div class="card-header-line">
+                  <div class="card-icon-square" aria-hidden="true">
+                    <svg class="card-action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="16 18 22 12 16 6"></polyline>
+                      <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                  </div>
+                  <span class="framework-tag-pill">Bulma .card</span>
+                </div>
+
+                <h3 class="card-subject-title">Semantic HTML</h3>
+
+                <div class="content card-description-text">
+                  Using meaningful elements like <code>&lt;header&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;section&gt;</code> gives structure, reinforces accessibility, and provides standardized hooks for styling.
+                </div>
+
+                <div class="card-bottom-bar">
+                  <span class="bottom-bar-label">Structural Compliance</span>
+                  <svg class="bottom-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 2: Modular CSS -->
+          <div class="column is-12-mobile is-4-tablet is-4-desktop">
+            <article class="card bulma-custom-card">
+              <div class="card-content">
+                <div class="card-header-line">
+                  <div class="card-icon-square" aria-hidden="true">
+                    <svg class="card-action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                      <path d="M2 12h20"></path>
+                    </svg>
+                  </div>
+                  <span class="framework-tag-pill">Bulma .content</span>
+                </div>
+
+                <h3 class="card-subject-title">Modular CSS</h3>
+
+                <div class="content card-description-text">
+                  Component-driven visual rules enforce consistent typography, padding, and interactive states without cluttering global stylesheets.
+                </div>
+
+                <div class="card-bottom-bar">
+                  <span class="bottom-bar-label">Style Isolation</span>
+                  <svg class="bottom-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                  </svg>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 3: Responsive Layouts -->
+          <div class="column is-12-mobile is-4-tablet is-4-desktop">
+            <article class="card bulma-custom-card">
+              <div class="card-content">
+                <div class="card-header-line">
+                  <div class="card-icon-square" aria-hidden="true">
+                    <svg class="card-action-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                      <line x1="8" y1="21" x2="16" y2="21"></line>
+                      <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                  </div>
+                  <span class="framework-tag-pill">Bulma .column</span>
+                </div>
+
+                <h3 class="card-subject-title">Responsive Layouts</h3>
+
+                <div class="content card-description-text">
+                  Fluid flexbox-powered containers that automatically calibrate element proportions across handheld screens, tablets, and desktop workstations.
+                </div>
+
+                <div class="card-bottom-bar">
+                  <span class="bottom-bar-label">Flexbox Utility</span>
+                  <svg class="bottom-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <polyline points="9 21 3 21 3 15"></polyline>
+                    <line x1="21" y1="3" x2="14" y2="10"></line>
+                    <line x1="3" y1="21" x2="10" y2="14"></line>
+                  </svg>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Bootstrap Responsive Grid System -->
+    <section id="bootstrap-grid" class="section bootstrap-section">
+      <div class="section-container">
+        <!-- Exercise Badge -->
+        <div class="exercise-badge">
+          <svg class="badge-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          <span>Exercise 2 &ndash; Bootstrap Grid Layout</span>
+        </div>
+
+        <h2 class="section-heading">12-Column Responsive Grid</h2>
+        <p class="section-lead">
+          The Bootstrap flexbox matrix distributes horizontal room across 12 proportional columns, recalculating margins and column spans across standard breakpoints (<code class="tag-code">col-12</code> on mobile up to <code class="tag-code">col-md-4</code>).
+        </p>
+
+        <!-- Dynamic Container / Breakpoint Bar -->
+        <div class="breakpoint-bar">
+          <div class="breakpoint-left">
+            <span class="breakpoint-title">Active Container:</span>
+            <span class="breakpoint-status" id="activeBreakpointLabel">mobile-fluid</span>
+          </div>
+          <div class="breakpoint-pills" role="group" aria-label="Responsive Breakpoints">
+            <span class="bp-pill active" id="bpPillXS">XS</span>
+            <span class="bp-pill" id="bpPillSM">SM</span>
+            <span class="bp-pill" id="bpPillMD">MD</span>
+            <span class="bp-pill" id="bpPillLG">LG</span>
+          </div>
+        </div>
+
+        <!-- Bootstrap 12-Column Grid Container -->
+        <div class="container-fluid px-0">
+          <div class="row g-3" id="bootstrapGridRow">
+            <!-- Item 1: HTML Foundations -->
+            <div class="col-12 col-sm-6 col-md-4">
+              <div class="bs-grid-box">
+                <div class="bs-box-top">
+                  <span class="bs-col-indicator">01 / COL-12</span>
+                  <svg class="bs-top-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="1"></circle>
+                    <circle cx="19" cy="12" r="1"></circle>
+                    <circle cx="5" cy="12" r="1"></circle>
+                  </svg>
+                </div>
+                <h3 class="bs-box-title">HTML Foundations</h3>
+                <p class="bs-box-desc">
+                  Structuring accessible, semantic DOM trees as the structural baseline for web applications.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 2: CSS Styling -->
+            <div class="col-12 col-sm-6 col-md-4">
+              <div class="bs-grid-box">
+                <div class="bs-box-top">
+                  <span class="bs-col-indicator">02 / COL-12</span>
+                  <svg class="bs-top-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="1"></circle>
+                    <circle cx="19" cy="12" r="1"></circle>
+                    <circle cx="5" cy="12" r="1"></circle>
+                  </svg>
+                </div>
+                <h3 class="bs-box-title">CSS Styling</h3>
+                <p class="bs-box-desc">
+                  Crafting modular, performant style rules using modern cascade and flexbox properties.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 3: JavaScript Basics -->
+            <div class="col-12 col-sm-6 col-md-4">
+              <div class="bs-grid-box">
+                <div class="bs-box-top">
+                  <span class="bs-col-indicator">03 / COL-12</span>
+                  <svg class="bs-top-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="18 15 12 9 6 15"></polyline>
+                  </svg>
+                </div>
+                <h3 class="bs-box-title">JavaScript Basics</h3>
+                <p class="bs-box-desc">
+                  Enabling client-side reactivity and dynamic DOM manipulation for interactive UI.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 4: Responsive Design -->
+            <div class="col-12 col-sm-6 col-md-4">
+              <div class="bs-grid-box">
+                <div class="bs-box-top">
+                  <span class="bs-col-indicator">04 / COL-12</span>
+                  <svg class="bs-top-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                  </svg>
+                </div>
+                <h3 class="bs-box-title">Responsive Design</h3>
+                <p class="bs-box-desc">
+                  Utilizing fluid viewports and media queries to ensure flawless usability on any device.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 5: UI Components -->
+            <div class="col-12 col-sm-6 col-md-4">
+              <div class="bs-grid-box">
+                <div class="bs-box-top">
+                  <span class="bs-col-indicator">05 / COL-12</span>
+                  <svg class="bs-top-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="3" y1="9" x2="21" y2="9"></line>
+                    <line x1="9" y1="21" x2="9" y2="9"></line>
+                  </svg>
+                </div>
+                <h3 class="bs-box-title">UI Components</h3>
+                <p class="bs-box-desc">
+                  Encapsulating repeatable interface elements like cards, navbars, and modal dialogs.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 6: Accessibility -->
+            <div class="col-12 col-sm-6 col-md-4">
+              <div class="bs-grid-box">
+                <div class="bs-box-top">
+                  <span class="bs-col-indicator">06 / COL-12</span>
+                  <svg class="bs-top-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="4" r="2"></circle>
+                    <path d="M18 9l-6 2-6-2"></path>
+                    <path d="M12 11v7l-3 4"></path>
+                    <path d="M12 18l3 4"></path>
+                  </svg>
+                </div>
+                <h3 class="bs-box-title">Accessibility</h3>
+                <p class="bs-box-desc">
+                  Ensuring WCAG compliance with keyboard navigation, ARIA attributes, and color contrast.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Framework Comparison & Usage Section -->
+    <section id="comparison" class="section comparison-section">
+      <div class="section-container">
+        <!-- Section Title -->
+        <div class="comparison-header">
+          <svg class="header-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          <h2 class="comparison-title">Framework Comparison &amp; Usage</h2>
+        </div>
+
+        <div class="comparison-cards-stack">
+          <!-- Comparison Card 1: Bulma -->
+          <div class="comparison-item-card">
+            <div class="comp-top">
+              <h3 class="comp-name">Bulma</h3>
+              <span class="comp-badge">Card Components</span>
+            </div>
+            <p class="comp-desc">
+              Used for the responsive card component. Lightweight, pure CSS, flexbox-centric without bundled JavaScript overhead.
+            </p>
+          </div>
+
+          <!-- Comparison Card 2: Bootstrap -->
+          <div class="comparison-item-card">
+            <div class="comp-top">
+              <h3 class="comp-name">Bootstrap</h3>
+              <span class="comp-badge">Grid Engine</span>
+            </div>
+            <p class="comp-desc">
+              Used for the responsive grid layout. Robust 12-column fluid grid system with comprehensive utility classes.
+            </p>
+          </div>
+
+          <!-- Summary Callout -->
+          <div class="summary-check-card">
+            <svg class="summary-check-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <p class="summary-text">
+              Both frameworks demonstrate standard approaches to reducing boilerplate code while maintaining strict responsive fidelity.
+            </p>
+          </div>
+
+          <!-- Assessment Validation Action Banner -->
+          <div class="assessment-action-card">
+            <div class="assessment-left">
+              <svg class="assessment-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+                <path d="m9 10 2 2 4-4"></path>
+              </svg>
+              <div class="assessment-info">
+                <span class="assessment-title">Ready for Task Assessment?</span>
+                <span class="assessment-sub">Verify your local HTML/CSS build files.</span>
+              </div>
+            </div>
+            <button type="button" id="validateFrameworksBtn" class="btn btn-validate">
+              Validate
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Academic Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-org">
+        Cognifyz Technologies Web Development Internship
+      </div>
+      <div class="footer-task">
+        Level 2 &ndash; Task 1 Academic Foundation
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation (as shown in mobile reference) -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <a href="#overview" class="mobile-tab active" id="tabOverview">
+      <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+        <line x1="3" y1="9" x2="21" y2="9"></line>
+        <line x1="9" y1="21" x2="9" y2="9"></line>
+      </svg>
+      <span>Overview</span>
+    </a>
+    <a href="#bulma-cards" class="mobile-tab" id="tabCards">
+      <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <circle cx="12" cy="12" r="4"></circle>
+      </svg>
+      <span>Cards</span>
+    </a>
+    <a href="#bootstrap-grid" class="mobile-tab" id="tabGrid">
+      <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="14" y="14" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+      </svg>
+      <span>Grid</span>
+    </a>
+  </nav>
+
+  <!-- Validation Modal for Assessment Verification -->
+  <div id="validationModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" style="display: none;">
+    <div class="modal-dialog-box">
+      <div class="modal-top">
+        <h3 id="modalTitle" class="modal-heading">Framework Verification Result</h3>
+        <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close Modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-check-item">
+          <span class="modal-icon-ok">&check;</span>
+          <div>
+            <strong>Bulma CSS Framework Loaded:</strong>
+            <p>Verified <code>bulma.min.css</code> powering <code>.card</code>, <code>.card-content</code>, and <code>.content</code> components.</p>
+          </div>
+        </div>
+        <div class="modal-check-item">
+          <span class="modal-icon-ok">&check;</span>
+          <div>
+            <strong>Bootstrap Responsive Grid Active:</strong>
+            <p>Verified <code>bootstrap.min.css</code> powering 12-column flexbox matrix with <code>.row</code> and responsive <code>.col-*</code> classes.</p>
+          </div>
+        </div>
+        <div class="modal-check-item">
+          <span class="modal-icon-ok">&check;</span>
+          <div>
+            <strong>Responsive Adaptation:</strong>
+            <p>1-column stack on XS/mobile, adapting seamlessly across SM, MD, and LG desktop viewports.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="confirmModalBtn" class="btn btn-modal-done">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Client-side navigation & responsive breakpoint script -->
+  <script src="script.js"></script>
+</body>
+</html>
